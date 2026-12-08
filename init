@@ -1,0 +1,81 @@
+#!/bin/bash
+
+# This shell script is only for Linux distributions with the bash interpreter.
+# Edit the first line with the appropriate directory path of your bash interpreter.
+
+RED='\e[31m'
+GREEN='\e[32m'
+YELLOW='\e[33m'
+BLUE='\e[34m'
+RESET='\e[0m'
+
+echo -ne "${YELLOW}Enter the name of the folder (src if not provided): ${RESET}"
+read -r FOLDER_NAME
+
+if [[ "$FOLDER_NAME" = "" ]]; then
+	mkdir src
+	cd ./src
+else
+	mkdir $FOLDER_NAME
+	cd ./$FOLDER_NAME
+fi
+
+input_validator(){
+	if [[ ! ( "${1,,}" == "y" || "${1,,}" == "n" ) ]]; then
+		return 0
+	else
+		return 1
+	fi
+}
+
+ask_yn(){
+	echo -ne "$1"
+	read -r RESP
+
+	while input_validator "$RESP"; do
+		echo -ne "${RED}Please enter a valid response (y/n only): ${RESET}"
+		read -r RESP
+	done
+}
+
+repo_init(){
+	git init
+
+	touch README.md
+
+	echo -e "# $FOLDER_NAME\nNew repository for project: $FOLDER_NAME" >> README.md
+	echo -e "# License\n..." >> README.md
+	echo -e "# Contributing\n..." >> README.md
+	echo -e "# Credits\nCreated by Kota Yashwin  " >> README.md
+	date +"%B %-d, %Y" >> README.md
+}
+
+ask_yn "${YELLOW}Create git repository? (y/n): ${RESET}"
+if [[ "${RESP,,}" == "y" ]]; then
+	echo -e "\n${GREEN}~~~~~~~~ Setup: Empty Git Repository for project ${FOLDER_NAME} ~~~~~~~~${RESET}"
+	repo_init
+
+	ask_yn "${YELLOW}Create LICENSE.md? (y/n): ${RESET}"
+	if [[ "${RESP,,}" == "y" ]]; then
+		touch LICENSE.md
+	fi
+
+	ask_yn "${YELLOW}Create CONTRIBUTING.md? (y/n): ${RESET}"
+	if [[ "${RESP,,}" == "y" ]]; then
+		touch CONTRIBUTING.md
+	fi
+
+	ask_yn "${YELLOW}Create .gitignore? (y/n): ${RESET}"
+	if [[ "${RESP,,}" == "y" ]]; then
+		touch .gitignore
+
+		echo ".venv" >> .gitignore
+		echo -n ".vscode" >> .gitignore
+	fi
+	echo -e "\n${GREEN}~~~~~~~~ Git Repository for ${FOLDER_NAME} set up successfully. ~~~~~~~~${RESET}"
+fi
+
+ask_yn "${YELLOW}Create sandbox? (y/n): ${RESET}"
+if [[ "${RESP,,}" == "y" ]]; then
+	mkdir .sandbox
+fi
