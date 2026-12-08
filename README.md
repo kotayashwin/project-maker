@@ -4,5 +4,5 @@ Please edit the shebang of `init` if you wish to change the directory to the dir
 
 # Credits
 Created by Kota Yashwin  
-December 8, 2026
+December 8, 2026  
 This software is free-to-use.
